@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-5">
+
+        <img src="{{ url_for('static', filename='images/' + product.image) }}"
+             class="img-fluid">
+
+    </div>
+
+    <div class="col-md-7">
+
+        <h2>{{ product.name }}</h2>
+
+        <h3 class="text-danger">
+
+            {{ "{:,.0f}".format(product.price) }} VNĐ
+
+        </h3>
+
+        <p>
+
+            {{ product.description }}
+
+        </p>
+
+        <a href="/add-cart/{{ product.id }}"
+           class="btn btn-success">
+
+            Thêm vào giỏ hàng
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

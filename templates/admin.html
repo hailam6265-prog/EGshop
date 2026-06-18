@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Quản lý sản phẩm</h2>
+
+<form action="/add-product" method="POST">
+
+<div class="row">
+
+<div class="col">
+
+<input
+class="form-control"
+name="name"
+placeholder="Tên sản phẩm">
+
+</div>
+
+<div class="col">
+
+<input
+class="form-control"
+name="price"
+placeholder="Giá">
+
+</div>
+
+</div>
+
+<br>
+
+<input
+class="form-control"
+name="image"
+placeholder="Tên file ảnh (iphone16.jpg)">
+
+<br>
+
+<textarea
+class="form-control"
+name="description"
+placeholder="Mô tả"></textarea>
+
+<br>
+
+<button class="btn btn-success">
+
+Thêm sản phẩm
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+
+<th>Tên</th>
+
+<th>Giá</th>
+
+<th>Ảnh</th>
+<th>Sửa</th>
+<th>Xóa</th>
+
+</tr>
+
+{% for p in products %}
+
+<tr>
+
+<td>{{p.id}}</td>
+
+<td>{{p.name}}</td>
+
+<td>{{"{:,.0f}".format(p.price)}} VNĐ</td>
+
+<td>{{p.image}}</td>
+
+<td>
+    <a href="/edit-product/{{ p.id }}"
+       class="btn btn-warning btn-sm">
+        Sửa
+    </a>
+</td>
+
+<td>
+    <a href="/delete-product/{{ p.id }}"
+       class="btn btn-danger btn-sm"
+       onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+        Xóa
+    </a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

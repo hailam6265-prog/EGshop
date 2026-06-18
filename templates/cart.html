@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Giỏ hàng</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Tên</th>
+
+<th>Giá</th>
+
+<th>Số lượng</th>
+
+<th>Thành tiền</th>
+
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+<td>
+
+{{ item.product.name }}
+
+</td>
+
+<td>
+
+{{ "{:,.0f}".format(item.product.price) }}
+
+</td>
+
+<td>
+
+{{ item.quantity }}
+
+</td>
+
+<td>
+
+{{ "{:,.0f}".format(item.subtotal) }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h3>
+
+Tổng tiền:
+
+{{ "{:,.0f}".format(total) }} VNĐ
+
+</h3>
+
+{% endblock %}

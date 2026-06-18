@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Sửa sản phẩm</h2>
+
+<form action="/update-product/{{product.id}}" method="POST">
+
+<input
+class="form-control mb-3"
+name="name"
+value="{{product.name}}">
+
+<input
+class="form-control mb-3"
+name="price"
+value="{{product.price}}">
+
+<input
+class="form-control mb-3"
+name="image"
+value="{{product.image}}">
+
+<textarea
+class="form-control mb-3"
+name="description">{{product.description}}</textarea>
+
+<button class="btn btn-primary">
+
+Lưu
+
+</button>
+
+</form>
+
+{% endblock %}
